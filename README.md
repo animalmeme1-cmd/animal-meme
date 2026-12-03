@@ -1,28 +1,22 @@
-# ANIM — Animal Meme website
+# ANIM — Animal Meme Website V2
 
-## Files
-- `index.html` — responsive bilingual landing page (English / Indonesian)
-- `assets/anim-fox.png` — ANIM fox mascot artwork
+## Package contents
+- `index.html` — responsive bilingual website (English / Indonesian)
+- `assets/anim-fox.png` — existing ANIM fox mascot
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository named `animal-meme`.
-2. Upload `index.html` and the `assets` folder to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-5. Wait for the published URL shown in the Pages settings.
+## Publish the V2 update to the existing GitHub Pages site
+1. Extract this ZIP.
+2. Open your existing GitHub repository: `animal-meme`.
+3. Open the repository's root folder.
+4. Replace the old `index.html` with this V2 `index.html`.
+5. Upload the `assets` folder too, keeping `assets/anim-fox.png` at that exact path.
+6. Commit the changes to branch `main`.
+7. Wait for the GitHub Pages deployment to finish, then refresh `https://www.animalmeme.my.id/`.
 
-## Custom domain
-Do not add a CNAME until you have purchased and chosen your exact domain.
-In **Settings → Pages → Custom domain**, enter the domain and save.
-For a root/apex domain, configure the GitHub Pages A records at your registrar:
-- 185.199.108.153
-- 185.199.109.153
-- 185.199.110.153
-- 185.199.111.153
+Do not create a second repository or change the DNS/custom domain settings.
 
-For `www`, create a CNAME record pointing to `YOUR-USERNAME.github.io` (replace with your GitHub username).
-Then enable **Enforce HTTPS** when GitHub makes it available. DNS propagation can take up to 24 hours.
-
-## Before launch
-Replace the generic X and Telegram links with the project's real official links.
-Only publish a contract address, supply, liquidity details, or trading links after independently verifying them.
+## Before public token launch
+- Replace the Community placeholders with the actual official X and Telegram URLs.
+- Add the verified Solana contract address and explorer/trading links only after launch.
+- Review the roadmap wording and update progress truthfully.
+- The roadmap is a proposed plan, not a promise of delivery or investment returns.
