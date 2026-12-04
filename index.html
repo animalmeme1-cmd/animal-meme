@@ -1,261 +1,512 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07142d">
+
   <meta name="description" content="Animal Meme ($ANIM) — one community, many animals. A community-driven meme project on Solana.">
+
   <meta property="og:title" content="ANIM — Animal Meme">
-  <meta property="og:description" content="One Community, Many Animals. Join the ANIM pack.">
+  <meta property="og:description" content="One community, many animals. Join the Animal Meme community on Solana.">
+  <meta property="og:url" content="https://animalmeme.my.id/">
+  <meta property="og:image" content="https://animalmeme.my.id/assets/anim-fox.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.animalmeme.my.id/">
-  <meta property="og:image" content="https://www.animalmeme.my.id/assets/anim-fox.png">
-  <title>ANIM — Animal Meme</title>
+
+  <title>ANIM — Animal Meme | Solana Community</title>
+
   <link rel="icon" type="image/png" href="assets/anim-fox.png">
-  <style>
-    :root{--bg:#050b19;--panel:#0b1830;--panel2:#102343;--orange:#ff812b;--gold:#ffb04b;--cyan:#00d9f5;--white:#f5f8ff;--muted:#a9b8d0;--line:rgba(135,176,225,.18);--green:#66e3a1}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:radial-gradient(ellipse at 78% 7%,#102b51 0,transparent 34%),radial-gradient(ellipse at 8% 48%,#1b1930 0,transparent 30%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .nav-shell{position:sticky;top:0;z-index:20;background:#050b19eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .nav{display:flex;align-items:center;justify-content:space-between;min-height:78px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.14em;font-size:19px}
-    .brand img{width:43px;height:43px;border-radius:50%;object-fit:cover;border:1px solid var(--cyan);box-shadow:0 0 20px #00d9f533}
-    .navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px;font-weight:700}
-    .navlinks a:hover,.navlinks a:focus{color:var(--cyan)}
-    .navright{display:flex;align-items:center;gap:10px}
-    .lang,.menu-toggle{background:#102343;color:white;border:1px solid var(--line);border-radius:999px;padding:9px 13px;cursor:pointer}
-    .menu-toggle{display:none;border-radius:11px;font-size:18px}
-    .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #00d9f555;background:#00d9f510;color:var(--cyan);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-    .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;padding:76px 0 72px;min-height:610px}
-    .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.22em;font-weight:900}
-    .hero h1{font-size:clamp(47px,7vw,86px);line-height:.96;letter-spacing:-.065em;margin:18px 0}
-    .hero h1 span{color:var(--orange);text-shadow:0 8px 38px #ff812b24}
-    .lead{color:var(--muted);font-size:17px;max-width:550px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:12px;font-weight:850;font-size:12px;letter-spacing:.025em;border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}
-    .btn:hover{transform:translateY(-2px)}
-    .btn.primary{background:linear-gradient(110deg,var(--orange),var(--gold));color:#1b1020;border:0;box-shadow:0 8px 28px #ff812b30}
-    .btn.secondary:hover{border-color:var(--cyan);color:var(--cyan)}
-    .btn.disabled{opacity:.48;cursor:not-allowed;pointer-events:none}
-    .hero-art{position:relative;isolation:isolate}
-    .hero-art:before{content:"";position:absolute;inset:10%;z-index:-1;border-radius:50%;background:#00d9f52b;filter:blur(65px)}
-    .hero-art img{position:relative;width:100%;max-width:500px;display:block;margin:auto;border-radius:28px;filter:drop-shadow(0 20px 55px #00bfe533);animation:foxFloat 5s ease-in-out infinite}
-    @keyframes foxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-    .ticker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 45px}
-    .stat,.card,.roadmap-card,.faq-item{background:linear-gradient(145deg,#102343bb,#09152ddd);border:1px solid var(--line);border-radius:17px}
-    .stat{padding:19px 21px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.15em}.stat strong{font-size:19px}
-    .section{padding:67px 0}.section-head{max-width:680px;margin-bottom:29px}
-    .section h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.06;margin:12px 0}
-    .section p{color:var(--muted)}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .card{padding:23px;transition:transform .2s,border-color .2s}.card:hover,.roadmap-card:hover{transform:translateY(-4px);border-color:#00d9f566}
-    .num{color:var(--orange);font-weight:950;letter-spacing:.12em;font-size:11px}
-    .card h3{margin:11px 0 5px;font-size:18px}.card p{margin-bottom:0;font-size:14px}
-    .tokenbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;background:linear-gradient(130deg,#102343,#0a162d);border:1px solid var(--line);border-radius:22px;padding:26px}
-    .tokenline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-    .tokenline span{color:var(--muted)}.soon{color:var(--orange);font-weight:850}.token-note{font-size:12px;color:var(--muted);margin:15px 0 0}
-    .roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-    .roadmap-card{padding:20px;position:relative;transition:transform .2s,border-color .2s}
-    .phase{font-size:10px;color:var(--cyan);letter-spacing:.16em;font-weight:900}
-    .roadmap-card h3{font-size:17px;margin:10px 0 7px}.roadmap-card p{font-size:13px;margin:0}
-    .status{display:inline-flex;margin-top:16px;padding:5px 9px;border-radius:999px;background:#ff812b16;color:#ffb36f;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
-    .community{display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(110deg,#152d4d,#0d1930);border:1px solid #00d9f544;border-radius:22px;padding:30px;overflow:hidden;position:relative}
-    .community:after{content:"ANIM";position:absolute;right:20px;bottom:-48px;font-size:140px;font-weight:1000;color:#ffffff06;pointer-events:none}
-    .socials{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-    .social-placeholder{display:inline-flex;align-items:center;padding:12px 16px;border:1px dashed #8aa0bd66;border-radius:12px;color:#b9c7d9;font-size:12px;font-weight:800}
-    .faq-list{display:grid;gap:10px;max-width:850px}
-    .faq-item{overflow:hidden}
-    .faq-question{width:100%;background:transparent;color:var(--white);border:0;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:800;cursor:pointer}
-    .faq-question span:last-child{color:var(--cyan);font-size:20px;transition:transform .2s}
-    .faq-answer{display:none;padding:0 20px 18px;color:var(--muted);font-size:14px}
-    .faq-item.open .faq-answer{display:block}.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
-    .footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:12px}
-    .footerrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
-    .backtop{position:fixed;right:18px;bottom:18px;z-index:10;width:42px;height:42px;border-radius:50%;border:1px solid #00d9f555;background:#0b1830;color:var(--cyan);cursor:pointer;display:none}
-    .backtop.show{display:block}
-    @media(max-width:850px){.roadmap-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:760px){
-      .wrap{width:min(100% - 30px,1120px)}.nav{min-height:70px}.navlinks{display:none;position:absolute;top:69px;left:15px;right:15px;padding:15px;background:#0b1830;border:1px solid var(--line);border-radius:15px;flex-direction:column;align-items:stretch;gap:0}
-      .navlinks.open{display:flex}.navlinks a{padding:12px 8px;border-bottom:1px solid var(--line)}.navlinks a:last-child{border-bottom:0}.menu-toggle{display:inline-block}
-      .hero{grid-template-columns:1fr;padding:53px 0 45px;gap:24px;min-height:unset}.hero-art{max-width:440px;margin:auto}.hero h1{font-size:clamp(47px,12vw,70px)}.lead{font-size:15px}
-      .ticker{grid-template-columns:1fr;margin-bottom:25px}.section{padding:53px 0}.cards{grid-template-columns:1fr}.tokenbox{grid-template-columns:1fr;padding:20px}.community{align-items:flex-start;flex-direction:column;padding:23px}.roadmap-grid{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:420px){.roadmap-grid{grid-template-columns:1fr}.actions .btn{width:100%}.tokenline{font-size:12px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<header class="nav-shell">
-  <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="ANIM home"><img src="assets/anim-fox.png" alt="ANIM fox mascot"><span>ANIM</span></a>
-    <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-      <a href="#about" data-en="About" data-id="Tentang">About</a>
-      <a href="#token" data-en="Token" data-id="Token">Token</a>
-      <a href="#roadmap" data-en="Roadmap" data-id="Peta Jalan">Roadmap</a>
-      <a href="#community" data-en="Community" data-id="Komunitas">Community</a>
-      <a href="#faq" data-en="FAQ" data-id="FAQ">FAQ</a>
-    </nav>
-    <div class="navright">
-      <button class="lang" id="langBtn" type="button" aria-label="Switch language">ID / EN</button>
-      <button class="menu-toggle" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </div>
-</header>
-<main>
-  <section class="wrap hero" id="home">
-    <div class="reveal">
-      <span class="pill">✦ Solana meme community</span>
-      <div class="eyebrow" style="margin-top:25px" data-en="ONE COMMUNITY. MANY ANIMALS." data-id="SATU KOMUNITAS. BANYAK HEWAN.">ONE COMMUNITY. MANY ANIMALS.</div>
-      <h1>WELCOME TO<br><span>ANIMAL MEME.</span></h1>
-      <p class="lead" data-en="A community-driven animal meme project on Solana. Built around creativity, internet culture, and the people who bring the pack together." data-id="Proyek meme hewan berbasis komunitas di Solana. Dibangun dari kreativitas, budaya internet, dan orang-orang yang menyatukan komunitas.">A community-driven animal meme project on Solana. Built around creativity, internet culture, and the people who bring the pack together.</p>
-      <div class="actions">
-        <a class="btn primary" href="#community" data-en="JOIN THE COMMUNITY ↗" data-id="GABUNG KOMUNITAS ↗">JOIN THE COMMUNITY ↗</a>
-        <a class="btn secondary" href="#token" data-en="EXPLORE $ANIM" data-id="KENALI $ANIM">EXPLORE $ANIM</a>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container nav-container">
+
+      <a href="#home" class="logo">
+        <img src="assets/anim-fox.png" alt="Animal Meme Logo">
+        <span>ANIM</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#about" data-en="About" data-id="Tentang">About</a>
+        <a href="#token" data-en="Token" data-id="Token">Token</a>
+        <a href="#roadmap" data-en="Roadmap" data-id="Roadmap">Roadmap</a>
+        <a href="#community" data-en="Community" data-id="Komunitas">Community</a>
+        <a href="#faq" data-en="FAQ" data-id="FAQ">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="language-toggle" class="language-toggle" type="button">
+          ID
+        </button>
+
+        <a href="https://t.me/AnimalMemeOfficial"
+           class="nav-cta"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-en="Join Us"
+           data-id="Gabung">
+          Join Us
+        </a>
       </div>
+
     </div>
-    <div class="hero-art reveal"><img src="assets/anim-fox.png" alt="Orange fox mascot for Animal Meme"></div>
-  </section>
+  </header>
 
-  <section class="wrap ticker reveal" aria-label="Project details">
-    <div class="stat"><small data-en="TOKEN" data-id="TOKEN">TOKEN</small><strong>$ANIM</strong></div>
-    <div class="stat"><small data-en="NETWORK" data-id="JARINGAN">NETWORK</small><strong>Solana</strong></div>
-    <div class="stat"><small data-en="CONTRACT" data-id="KONTRAK">CONTRACT</small><strong class="soon" data-en="Not launched" data-id="Belum diluncurkan">Not launched</strong></div>
-  </section>
 
-  <section class="wrap section" id="about">
-    <div class="section-head reveal"><div class="eyebrow">01 / THE PACK</div><h2 data-en="MEMES ARE BETTER TOGETHER." data-id="MEME LEBIH SERU BERSAMA.">MEMES ARE BETTER TOGETHER.</h2><p data-en="Animal Meme celebrates the playful side of crypto culture. Our focus is community, creative memes, and building a recognizable home for animal lovers across the internet." data-id="Animal Meme merayakan sisi menyenangkan budaya crypto. Fokus kami adalah komunitas, meme kreatif, dan membangun rumah yang mudah dikenali bagi para pencinta hewan di internet.">Animal Meme celebrates the playful side of crypto culture. Our focus is community, creative memes, and building a recognizable home for animal lovers across the internet.</p></div>
-    <div class="cards">
-      <article class="card reveal"><div class="num">01 / COMMUNITY</div><h3 data-en="People make the pack" data-id="Komunitas adalah kekuatan">People make the pack</h3><p data-en="A welcoming space for meme creators and animal fans." data-id="Ruang terbuka untuk kreator meme dan pencinta hewan.">A welcoming space for meme creators and animal fans.</p></article>
-      <article class="card reveal"><div class="num">02 / CULTURE</div><h3 data-en="Made for meme culture" data-id="Untuk budaya meme">Made for meme culture</h3><p data-en="Share the laughs, art, and moments that make the internet fun." data-id="Bagikan tawa, karya, dan momen yang membuat internet menyenangkan.">Share the laughs, art, and moments that make the internet fun.</p></article>
-      <article class="card reveal"><div class="num">03 / TRANSPARENCY</div><h3 data-en="Clear, not exaggerated" data-id="Jelas, tanpa klaim berlebihan">Clear, not exaggerated</h3><p data-en="Project information will be published when verified. No promises of profit." data-id="Informasi proyek akan dipublikasikan setelah diverifikasi. Tidak ada janji keuntungan.">Project information will be published when verified. No promises of profit.</p></article>
-    </div>
-  </section>
+  <main>
 
-  <section class="wrap section" id="token">
-    <div class="section-head reveal"><div class="eyebrow">02 / TOKEN DETAILS</div><h2 data-en="THE PACK IDENTITY." data-id="IDENTITAS TOKEN.">THE PACK IDENTITY.</h2><p data-en="Clear details. No made-up numbers. Official token information will appear here after launch and verification." data-id="Informasi yang jelas. Tanpa angka rekaan. Informasi resmi token akan ditampilkan setelah peluncuran dan verifikasi.">Clear details. No made-up numbers. Official token information will appear here after launch and verification.</p></div>
-    <div class="tokenbox reveal">
-      <div>
-        <div class="tokenline"><span data-en="Project" data-id="Proyek">Project</span><strong>Animal Meme</strong></div>
-        <div class="tokenline"><span data-en="Ticker" data-id="Ticker">Ticker</span><strong>$ANIM</strong></div>
-        <div class="tokenline"><span data-en="Blockchain" data-id="Blockchain">Blockchain</span><strong>Solana</strong></div>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+
+        <div class="hero-content reveal">
+
+          <span class="hero-label"
+                data-en="THE ANIMAL MEME COMMUNITY"
+                data-id="KOMUNITAS ANIMAL MEME">
+            THE ANIMAL MEME COMMUNITY
+          </span>
+
+          <h1>
+            ONE PACK.<br>
+            <span>MANY ANIMALS.</span>
+          </h1>
+
+          <p data-en="Welcome to Animal Meme ($ANIM), a community-driven meme project built on Solana. Different animals, one community, and a wild journey together."
+             data-id="Selamat datang di Animal Meme ($ANIM), proyek meme berbasis komunitas di jaringan Solana. Beragam hewan, satu komunitas, dan perjalanan seru bersama.">
+            Welcome to Animal Meme ($ANIM), a community-driven meme project built on Solana. Different animals, one community, and a wild journey together.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#community"
+               class="btn btn-primary"
+               data-en="JOIN THE PACK"
+               data-id="GABUNG KOMUNITAS">
+              JOIN THE PACK
+            </a>
+
+            <a href="#about"
+               class="btn btn-secondary"
+               data-en="EXPLORE ANIM"
+               data-id="JELAJAHI ANIM">
+              EXPLORE ANIM
+            </a>
+          </div>
+
+          <div class="hero-note"
+               data-en="Powered by community spirit on Solana."
+               data-id="Didukung semangat komunitas di jaringan Solana.">
+            Powered by community spirit on Solana.
+          </div>
+
+        </div>
+
+        <div class="hero-image reveal">
+          <img src="assets/anim-fox.png" alt="Animal Meme Fox Mascot">
+        </div>
+
       </div>
-      <div>
-        <div class="tokenline"><span data-en="Contract address" data-id="Alamat kontrak">Contract address</span><strong class="soon" data-en="Not launched" data-id="Belum launch">Not launched</strong></div>
-        <div class="tokenline"><span data-en="Trading pair" data-id="Pair trading">Trading pair</span><strong class="soon">Coming soon</strong></div>
-        <div class="tokenline"><span data-en="Explorer" data-id="Explorer">Explorer</span><strong class="soon">Coming soon</strong></div>
-        <p class="token-note" data-en="Contract and market links will be added only after launch and independent verification." data-id="Alamat kontrak dan tautan pasar hanya akan ditambahkan setelah peluncuran dan verifikasi.">Contract and market links will be added only after launch and independent verification.</p>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-label">01 / ABOUT</span>
+
+          <h2 data-en="MORE THAN A MEME."
+              data-id="LEBIH DARI SEKADAR MEME.">
+            MORE THAN A MEME.
+          </h2>
+
+          <p data-en="A wild community starts with one idea."
+             data-id="Komunitas yang seru dimulai dari satu ide.">
+            A wild community starts with one idea.
+          </p>
+        </div>
+
+        <div class="about-content reveal">
+
+          <div class="about-card">
+            <h3 data-en="ONE COMMUNITY"
+                data-id="SATU KOMUNITAS">
+              ONE COMMUNITY
+            </h3>
+
+            <p data-en="Animal Meme brings people together through creativity, humor, and a shared love for animals."
+               data-id="Animal Meme menyatukan orang melalui kreativitas, humor, dan kecintaan terhadap dunia hewan.">
+              Animal Meme brings people together through creativity, humor, and a shared love for animals.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3 data-en="BUILT ON SOLANA"
+                data-id="DIBANGUN DI SOLANA">
+              BUILT ON SOLANA
+            </h3>
+
+            <p data-en="ANIM is designed as a community-driven meme project in the Solana ecosystem."
+               data-id="ANIM hadir sebagai proyek meme berbasis komunitas dalam ekosistem Solana.">
+              ANIM is designed as a community-driven meme project in the Solana ecosystem.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3 data-en="GROW TOGETHER"
+                data-id="TUMBUH BERSAMA">
+              GROW TOGETHER
+            </h3>
+
+            <p data-en="Every member is part of the pack. Share ideas, create memes, and help the community grow."
+               data-id="Setiap anggota adalah bagian dari komunitas. Bagikan ide, buat meme, dan bantu komunitas berkembang.">
+              Every member is part of the pack. Share ideas, create memes, and help the community grow.
+            </p>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap section" id="roadmap">
-    <div class="section-head reveal"><div class="eyebrow">03 / THE JOURNEY</div><h2 data-en="THE ROAD AHEAD." data-id="PERJALANAN KE DEPAN.">THE ROAD AHEAD.</h2><p data-en="An evolving outline of the project's intended milestones. Timelines and deliverables may change as the community grows." data-id="Gambaran tahapan proyek yang direncanakan. Jadwal dan target dapat berubah seiring perkembangan komunitas.">An evolving outline of the project's intended milestones. Timelines and deliverables may change as the community grows.</p></div>
-    <div class="roadmap-grid">
-      <article class="roadmap-card reveal"><div class="phase">PHASE 01</div><h3 data-en="Foundation" data-id="Fondasi">Foundation</h3><p data-en="Project identity, fox mascot, website, and initial community setup." data-id="Identitas proyek, maskot fox, website, dan persiapan awal komunitas.">Project identity, fox mascot, website, and initial community setup.</p><span class="status" data-en="In progress" data-id="Berjalan">In progress</span></article>
-      <article class="roadmap-card reveal"><div class="phase">PHASE 02</div><h3 data-en="Community Growth" data-id="Pertumbuhan Komunitas">Community Growth</h3><p data-en="Publish official social channels, share original memes, and gather feedback." data-id="Membuka kanal sosial resmi, membagikan meme orisinal, dan mengumpulkan masukan.">Publish official social channels, share original memes, and gather feedback.</p><span class="status" data-en="Planned" data-id="Direncanakan">Planned</span></article>
-      <article class="roadmap-card reveal"><div class="phase">PHASE 03</div><h3 data-en="Launch Preparation" data-id="Persiapan Peluncuran">Launch Preparation</h3><p data-en="Finalize token details, publish verified information, and prepare launch communications." data-id="Finalisasi detail token, publikasikan informasi terverifikasi, dan siapkan komunikasi peluncuran.">Finalize token details, publish verified information, and prepare launch communications.</p><span class="status" data-en="Planned" data-id="Direncanakan">Planned</span></article>
-      <article class="roadmap-card reveal"><div class="phase">PHASE 04</div><h3 data-en="Post-launch" data-id="Pasca Peluncuran">Post-launch</h3><p data-en="Maintain transparent updates, community activities, and verified market information." data-id="Menjaga pembaruan transparan, aktivitas komunitas, dan informasi pasar terverifikasi.">Maintain transparent updates, community activities, and verified market information.</p><span class="status" data-en="Future" data-id="Mendatang">Future</span></article>
-    </div>
-  </section>
 
-  
-<section class="wrap section" id="community">
-  <div class="community reveal">
-    <div>
-      <div class="eyebrow">04 / FIND YOUR PACK</div>
-      <h2 data-en="THE WILD IS BETTER TOGETHER."
-          data-id="DUNIA LIAR LEBIH SERU BERSAMA.">
-        THE WILD IS BETTER TOGETHER.
-      </h2>
-      <p data-en="Join the official ANIM community. Follow our updates and connect with the pack."
-         data-id="Bergabunglah dengan komunitas resmi ANIM. Ikuti informasi terbaru dan terhubung dengan komunitas.">
-        Join the official ANIM community. Follow our updates and connect with the pack.
+    <!-- TOKEN DETAILS -->
+    <section class="section token-section" id="token">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-label">02 / TOKEN DETAILS</span>
+
+          <h2 data-en="THE PACK IDENTITY."
+              data-id="IDENTITAS THE PACK.">
+            THE PACK IDENTITY.
+          </h2>
+
+          <p data-en="Clear details. No made-up numbers. Official token information will appear here after launch."
+             data-id="Informasi yang jelas. Tanpa angka yang dibuat-buat. Informasi token resmi akan ditampilkan setelah peluncuran.">
+            Clear details. No made-up numbers. Official token information will appear here after launch.
+          </p>
+        </div>
+
+        <div class="token-grid reveal">
+
+          <div class="token-card">
+            <span data-en="TOKEN NAME" data-id="NAMA TOKEN">TOKEN NAME</span>
+            <h3>Animal Meme</h3>
+          </div>
+
+          <div class="token-card">
+            <span data-en="TICKER" data-id="SIMBOL">TICKER</span>
+            <h3>$ANIM</h3>
+          </div>
+
+          <div class="token-card">
+            <span data-en="NETWORK" data-id="JARINGAN">NETWORK</span>
+            <h3>Solana</h3>
+          </div>
+
+          <div class="token-card">
+            <span data-en="CONTRACT ADDRESS" data-id="ALAMAT KONTRAK">CONTRACT ADDRESS</span>
+            <h3 data-en="Coming Soon"
+                data-id="Segera Hadir">
+              Coming Soon
+            </h3>
+          </div>
+
+        </div>
+
+        <p class="token-notice"
+           data-en="Always verify token information through official ANIM channels."
+           data-id="Selalu verifikasi informasi token melalui kanal resmi ANIM.">
+          Always verify token information through official ANIM channels.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ROADMAP -->
+    <section class="section roadmap-section" id="roadmap">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-label">03 / ROADMAP</span>
+
+          <h2 data-en="THE JOURNEY AHEAD."
+              data-id="PERJALANAN KE DEPAN.">
+            THE JOURNEY AHEAD.
+          </h2>
+
+          <p data-en="One step at a time. Building the pack together."
+             data-id="Selangkah demi selangkah. Membangun komunitas bersama.">
+            One step at a time. Building the pack together.
+          </p>
+        </div>
+
+        <div class="roadmap-list reveal">
+
+          <div class="roadmap-item">
+            <span class="roadmap-number">01</span>
+            <div>
+              <h3 data-en="BUILD THE PACK"
+                  data-id="MEMBANGUN KOMUNITAS">
+                BUILD THE PACK
+              </h3>
+
+              <p data-en="Establish official channels, introduce the project, and welcome the first community members."
+                 data-id="Membangun kanal resmi, memperkenalkan proyek, dan menyambut anggota komunitas pertama.">
+                Establish official channels, introduce the project, and welcome the first community members.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="roadmap-number">02</span>
+            <div>
+              <h3 data-en="COMMUNITY GROWTH"
+                  data-id="PERTUMBUHAN KOMUNITAS">
+                COMMUNITY GROWTH
+              </h3>
+
+              <p data-en="Create memes, encourage community participation, and grow our presence."
+                 data-id="Membuat meme, mendorong partisipasi komunitas, dan memperluas jangkauan.">
+                Create memes, encourage community participation, and grow our presence.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="roadmap-number">03</span>
+            <div>
+              <h3 data-en="TOKEN LAUNCH"
+                  data-id="PELUNCURAN TOKEN">
+                TOKEN LAUNCH
+              </h3>
+
+              <p data-en="Share verified token information and launch updates through official channels."
+                 data-id="Membagikan informasi token terverifikasi dan pembaruan peluncuran melalui kanal resmi.">
+                Share verified token information and launch updates through official channels.
+              </p>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <span class="roadmap-number">04</span>
+            <div>
+              <h3 data-en="THE WILD CONTINUES"
+                  data-id="PETUALANGAN BERLANJUT">
+                THE WILD CONTINUES
+              </h3>
+
+              <p data-en="Explore new community initiatives and opportunities as the project develops."
+                 data-id="Menjelajahi inisiatif dan peluang komunitas baru seiring perkembangan proyek.">
+                Explore new community initiatives and opportunities as the project develops.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- COMMUNITY -->
+    <section class="section community-section" id="community">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-label">04 / FIND YOUR PACK</span>
+
+          <h2 data-en="THE WILD IS BETTER TOGETHER."
+              data-id="PETUALANGAN LEBIH SERU BERSAMA.">
+            THE WILD IS BETTER TOGETHER.
+          </h2>
+
+          <p data-en="Join the official Animal Meme community and be part of the journey."
+             data-id="Bergabunglah dengan komunitas resmi Animal Meme dan jadilah bagian dari perjalanan ini.">
+            Join the official Animal Meme community and be part of the journey.
+          </p>
+        </div>
+
+        <div class="socials reveal">
+
+          <a href="https://x.com/animalmemeea"
+             class="social-placeholder"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="social-icon">𝕏</span>
+            <span>X / TWITTER</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://t.me/AnimalMemeOfficial"
+             class="social-placeholder"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="social-icon">✈</span>
+            <span>TELEGRAM CHANNEL</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+          <a href="https://t.me/+n33AU8doBNNjZDM1"
+             class="social-placeholder"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="social-icon">💬</span>
+            <span>TELEGRAM GROUP</span>
+            <span class="social-arrow">↗</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="section-label">05 / FAQ</span>
+
+          <h2 data-en="QUESTIONS & ANSWERS."
+              data-id="PERTANYAAN & JAWABAN.">
+            QUESTIONS & ANSWERS.
+          </h2>
+        </div>
+
+        <div class="faq-list reveal">
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span data-en="What is Animal Meme?"
+                    data-id="Apa itu Animal Meme?">
+                What is Animal Meme?
+              </span>
+              <span>+</span>
+            </button>
+
+            <div class="faq-answer"
+                 data-en="Animal Meme ($ANIM) is a community-driven meme project built on the Solana network."
+                 data-id="Animal Meme ($ANIM) adalah proyek meme berbasis komunitas yang dibangun di jaringan Solana.">
+              Animal Meme ($ANIM) is a community-driven meme project built on the Solana network.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span data-en="What is the ticker and network?"
+                    data-id="Apa simbol dan jaringannya?">
+                What is the ticker and network?
+              </span>
+              <span>+</span>
+            </button>
+
+            <div class="faq-answer"
+                 data-en="The token ticker is $ANIM and the network is Solana."
+                 data-id="Simbol token adalah $ANIM dan jaringannya adalah Solana.">
+              The token ticker is $ANIM and the network is Solana.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span data-en="Has the token launched?"
+                    data-id="Apakah token sudah diluncurkan?">
+                Has the token launched?
+              </span>
+              <span>+</span>
+            </button>
+
+            <div class="faq-answer"
+                 data-en="The contract address and trading links are not published on this website yet. Check official channels for verified launch information."
+                 data-id="Alamat kontrak dan tautan perdagangan belum dipublikasikan di website ini. Periksa kanal resmi untuk informasi peluncuran yang terverifikasi.">
+              The contract address and trading links are not published on this website yet. Check official channels for verified launch information.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span data-en="Where can I find official links?"
+                    data-id="Di mana menemukan tautan resmi?">
+                Where can I find official links?
+              </span>
+              <span>+</span>
+            </button>
+
+            <div class="faq-answer"
+                 data-en="Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts."
+                 data-id="Tautan resmi X, Channel Telegram, dan Group Telegram tersedia di bagian Komunitas. Waspadai akun yang menyamar.">
+              Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span data-en="Is ANIM an investment or profit guarantee?"
+                    data-id="Apakah ANIM menjamin keuntungan?">
+                Is ANIM an investment or profit guarantee?
+              </span>
+              <span>+</span>
+            </button>
+
+            <div class="faq-answer"
+                 data-en="No. ANIM is a meme project. Crypto assets are volatile and may involve significant risk. Always do your own research."
+                 data-id="Tidak. ANIM adalah proyek meme. Aset kripto memiliki volatilitas dan risiko yang tinggi. Selalu lakukan riset sendiri.">
+              No. ANIM is a meme project. Crypto assets are volatile and may involve significant risk. Always do your own research.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+
+      <a href="#home" class="logo footer-logo">
+        <img src="assets/anim-fox.png" alt="Animal Meme Logo">
+        <span>ANIM</span>
+      </a>
+
+      <p data-en="One Pack. Many Animals. Built by the Community."
+         data-id="Satu Komunitas. Banyak Hewan. Dibangun Bersama.">
+        One Pack. Many Animals. Built by the Community.
       </p>
+
+      <div class="footer-links">
+        <a href="https://x.com/animalmemeea"
+           target="_blank"
+           rel="noopener noreferrer">X</a>
+
+        <a href="https://t.me/AnimalMemeOfficial"
+           target="_blank"
+           rel="noopener noreferrer">Telegram Channel</a>
+
+        <a href="https://t.me/+n33AU8doBNNjZDM1"
+           target="_blank"
+           rel="noopener noreferrer">Telegram Group</a>
+      </div>
+
+      <div class="footer-bottom">
+        © <span id="current-year">2026</span> Animal Meme. All rights reserved.
+      </div>
+
     </div>
-
-    <div class="socials">
-      <a class="social-placeholder"
-         href="https://x.com/animalmemeea"
-         target="_blank"
-         rel="noopener noreferrer">
-        𝕏 FOLLOW ANIM ON X ↗
-      </a>
-
-      <a class="social-placeholder"
-         href="https://t.me/AnimalMemeOfficial"
-         target="_blank"
-         rel="noopener noreferrer">
-        📢 TELEGRAM CHANNEL ↗
-      </a>
-
-      <a class="social-placeholder"
-         href="https://t.me/+n33AU8doBNNjZDM1"
-         target="_blank"
-         rel="noopener noreferrer">
-        💬 JOIN TELEGRAM GROUP ↗
-      </a>
-    </div>
-  </div>
-</section>
+  </footer>
 
 
-  <section class="wrap section" id="faq">
-    <div class="section-head reveal"><div class="eyebrow">05 / QUICK ANSWERS</div><h2 data-en="FREQUENTLY ASKED." data-id="PERTANYAAN UMUM.">FREQUENTLY ASKED.</h2><p data-en="A few useful details for anyone discovering Animal Meme." data-id="Beberapa informasi untuk siapa pun yang baru mengenal Animal Meme.">A few useful details for anyone discovering Animal Meme.</p></div>
-    <div class="faq-list">
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="What is Animal Meme?" data-id="Apa itu Animal Meme?">What is Animal Meme?</span><span>+</span></button><div class="faq-answer" data-en="Animal Meme is a community-driven animal meme project. This website shares project information and official updates." data-id="Animal Meme adalah proyek meme hewan berbasis komunitas. Website ini membagikan informasi proyek dan pembaruan resmi.">Animal Meme is a community-driven animal meme project. This website shares project information and official updates.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="What is the ticker and network?" data-id="Apa ticker dan jaringannya?">What is the ticker and network?</span><span>+</span></button><div class="faq-answer" data-en="The project's ticker is $ANIM and the intended network is Solana." data-id="Ticker proyek ini adalah $ANIM dan jaringan yang direncanakan adalah Solana.">The project's ticker is $ANIM and the intended network is Solana.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="Has the token launched?" data-id="Apakah token sudah diluncurkan?">Has the token launched?</span><span>+</span></button><div class="faq-answer" data-en="The contract address and trading links are not published on this website yet. Check official channels for verified launch information." data-id="Alamat kontrak dan tautan perdagangan belum dipublikasikan di website ini. Periksa kanal resmi untuk informasi peluncuran yang terverifikasi.">The contract address and trading links are not published on this website yet. Check official channels for verified launch information.</div></div>
-      <div class="faq-answer"
-     data-en="Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts."
-     data-id="Tautan resmi X, Channel Telegram, dan Group Telegram tersedia di bagian Komunitas. Waspadai akun yang menyamar.">
-  Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts.
-</div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="Is ANIM an investment or profit guarantee?" data-id="Apakah ANIM menjamin keuntungan?">Is ANIM an investment or profit guarantee?</span><span>+</span></button><div class="faq-answer" data-en="No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice." data-id="Tidak. Token meme sangat fluktuatif dan dapat kehilangan seluruh nilainya. Website ini tidak menjanjikan keuntungan dan bukan nasihat keuangan.">No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice.</div></div>
-    </div>
-  </section>
-</main>
-<footer class="wrap footer">
-  <div class="footerrow"><strong>ANIM — ANIMAL MEME</strong><span>One Community, Many Animals.</span><span>© <span id="year"></span> Animal Meme</span></div>
-</footer>
-<button class="backtop" id="backtop" aria-label="Back to top">↑</button>
-<script>
-  let lang = "en";
-  const langBtn = document.getElementById("langBtn");
-  const menuBtn = document.getElementById("menuBtn");
-  const navlinks = document.getElementById("navlinks");
-  function setLang(next){
-    lang = next;
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-en][data-id]").forEach(el => el.textContent = el.dataset[lang]);
-    langBtn.textContent = lang === "en" ? "EN / ID" : "ID / EN";
-  }
-  langBtn.addEventListener("click", () => setLang(lang === "en" ? "id" : "en"));
-  menuBtn.addEventListener("click", () => {
-    const open = navlinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "×" : "☰";
-  });
-  navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    navlinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.textContent="☰";
-  }));
-  document.querySelectorAll(".faq-question").forEach(button => button.addEventListener("click", () => {
-    const item = button.closest(".faq-item");
-    const open = item.classList.toggle("open");
-    button.setAttribute("aria-expanded", String(open));
-  }));
-  const backtop = document.getElementById("backtop");
-  window.addEventListener("scroll", () => backtop.classList.toggle("show", window.scrollY > 500), {passive:true});
-  backtop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
-  document.getElementById("year").textContent = new Date().getFullYear();
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
-    }), {threshold:.12});
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-  } else { document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible")); }
-</script>
+  <script src="script.js"></script>
+
 </body>
 </html>
