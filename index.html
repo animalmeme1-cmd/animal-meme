@@ -5,11 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07142d">
   <meta name="description" content="Animal Meme ($ANIM) — one community, many animals. A community-driven meme project on Solana.">
+  <link rel="canonical" href="https://animalmeme.my.id/">
   <meta property="og:title" content="ANIM — Animal Meme">
   <meta property="og:description" content="One Community, Many Animals. Join the ANIM pack.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.animalmeme.my.id/">
-  <meta property="og:image" content="https://www.animalmeme.my.id/assets/anim-fox.png">
+  <meta property="og:site_name" content="Animal Meme">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:url" content="https://animalmeme.my.id/">
+  <meta property="og:image" content="https://animalmeme.my.id/assets/anim-fox.png">
+  <meta property="og:image:alt" content="Animal Meme ANIM official fox mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ANIM — Animal Meme">
+  <meta name="twitter:description" content="One Community, Many Animals. Join the ANIM pack.">
+  <meta name="twitter:image" content="https://animalmeme.my.id/assets/anim-fox.png">
   <title>ANIM — Animal Meme</title>
   <link rel="icon" type="image/png" href="assets/anim-fox.png">
   <style>
@@ -64,7 +73,25 @@
     .community{display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(110deg,#152d4d,#0d1930);border:1px solid #00d9f544;border-radius:22px;padding:30px;overflow:hidden;position:relative}
     .community:after{content:"ANIM";position:absolute;right:20px;bottom:-48px;font-size:140px;font-weight:1000;color:#ffffff06;pointer-events:none}
     .socials{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-    .social-placeholder{display:inline-flex;align-items:center;padding:12px 16px;border:1px dashed #8aa0bd66;border-radius:12px;color:#b9c7d9;font-size:12px;font-weight:800}
+    .social-placeholder{
+  display:inline-flex;
+  align-items:center;
+  padding:12px 16px;
+  border:1px solid #00d9f555;
+  background:#00d9f510;
+  border-radius:12px;
+  color:var(--white);
+  font-size:12px;
+  font-weight:800;
+  transition:all .25s ease;
+}
+
+.social-placeholder:hover{
+  border-color:var(--cyan);
+  background:#00d9f522;
+  color:var(--cyan);
+  transform:translateY(-3px);
+}
     .faq-list{display:grid;gap:10px;max-width:850px}
     .faq-item{overflow:hidden}
     .faq-question{width:100%;background:transparent;color:var(--white);border:0;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:800;cursor:pointer}
@@ -161,31 +188,72 @@
     </div>
   </section>
 
-  <section class="wrap section" id="community">
-    <div class="community reveal">
-      <div><div class="eyebrow">04 / FIND YOUR PACK</div><h2 data-en="THE WILD IS BETTER TOGETHER." data-id="DUNIA LIAR LEBIH SERU BERSAMA.">THE WILD IS BETTER TOGETHER.</h2><p data-en="Official community links will be published here when the channels are ready. Follow this page for verified updates." data-id="Tautan komunitas resmi akan dipasang di sini setelah kanal siap. Ikuti halaman ini untuk mendapatkan pembaruan terverifikasi.">Official community links will be published here when the channels are ready. Follow this page for verified updates.</p></div>
-      <div class="socials">
-  <a class="social-placeholder"
-     href="https://x.com/animalmemeea"
-     target="_blank"
-     rel="noopener noreferrer">
-    𝕏 FOLLOW ANIM ON X ↗
-  </a>
-  <span class="social-placeholder">
-    TELEGRAM — COMING SOON
-  </span>
-</div>
-    </div>
-  </section>
 
+<section class="wrap section" id="community">
+  <div class="community reveal">
+
+    <div>
+      <div class="eyebrow">04 / FIND YOUR PACK</div>
+
+      <h2 data-en="THE WILD IS BETTER TOGETHER."
+          data-id="DUNIA LIAR LEBIH SERU BERSAMA.">
+        THE WILD IS BETTER TOGETHER.
+      </h2>
+
+      <p data-en="Join the official Animal Meme community and be part of the journey."
+         data-id="Bergabunglah dengan komunitas resmi Animal Meme dan jadilah bagian dari perjalanan ini.">
+        Join the official Animal Meme community and be part of the journey.
+      </p>
+    </div>
+
+    <div class="socials">
+
+      <a class="social-placeholder"
+         href="https://x.com/animalmemeea"
+         target="_blank"
+         rel="noopener noreferrer">
+        𝕏 FOLLOW ANIM ON X ↗
+      </a>
+
+      <a class="social-placeholder"
+         href="https://t.me/AnimalMemeOfficial"
+         target="_blank"
+         rel="noopener noreferrer">
+        ✈ TELEGRAM CHANNEL ↗
+      </a>
+
+      <a class="social-placeholder"
+         href="https://t.me/+n33AU8doBNNjZDM1"
+         target="_blank"
+         rel="noopener noreferrer">
+        💬 TELEGRAM GROUP ↗
+      </a>
+
+    </div>
+  </div>
+</section>
   <section class="wrap section" id="faq">
     <div class="section-head reveal"><div class="eyebrow">05 / QUICK ANSWERS</div><h2 data-en="FREQUENTLY ASKED." data-id="PERTANYAAN UMUM.">FREQUENTLY ASKED.</h2><p data-en="A few useful details for anyone discovering Animal Meme." data-id="Beberapa informasi untuk siapa pun yang baru mengenal Animal Meme.">A few useful details for anyone discovering Animal Meme.</p></div>
     <div class="faq-list">
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="What is Animal Meme?" data-id="Apa itu Animal Meme?">What is Animal Meme?</span><span>+</span></button><div class="faq-answer" data-en="Animal Meme is a community-driven animal meme project. This website shares project information and official updates." data-id="Animal Meme adalah proyek meme hewan berbasis komunitas. Website ini membagikan informasi proyek dan pembaruan resmi.">Animal Meme is a community-driven animal meme project. This website shares project information and official updates.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="What is the ticker and network?" data-id="Apa ticker dan jaringannya?">What is the ticker and network?</span><span>+</span></button><div class="faq-answer" data-en="The project's ticker is $ANIM and the intended network is Solana." data-id="Ticker proyek ini adalah $ANIM dan jaringan yang direncanakan adalah Solana.">The project's ticker is $ANIM and the intended network is Solana.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="Has the token launched?" data-id="Apakah token sudah diluncurkan?">Has the token launched?</span><span>+</span></button><div class="faq-answer" data-en="The contract address and trading links are not published on this website yet. Check official channels for verified launch information." data-id="Alamat kontrak dan tautan perdagangan belum dipublikasikan di website ini. Periksa kanal resmi untuk informasi peluncuran yang terverifikasi.">The contract address and trading links are not published on this website yet. Check official channels for verified launch information.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="Where can I find official links?" data-id="Di mana menemukan tautan resmi?">Where can I find official links?</span><span>+</span></button><div class="faq-answer" data-en="Official X and Telegram links will be displayed in the Community section once they are ready. Be careful with impersonator accounts." data-id="Tautan X dan Telegram resmi akan ditampilkan di bagian Komunitas setelah siap. Waspadai akun yang menyamar.">Official X and Telegram links will be displayed in the Community section once they are ready. Be careful with impersonator accounts.</div></div>
-      <div class="faq-item reveal"><button class="faq-question" aria-expanded="false"><span data-en="Is ANIM an investment or profit guarantee?" data-id="Apakah ANIM menjamin keuntungan?">Is ANIM an investment or profit guarantee?</span><span>+</span></button><div class="faq-answer" data-en="No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice." data-id="Tidak. Token meme sangat fluktuatif dan dapat kehilangan seluruh nilainya. Website ini tidak menjanjikan keuntungan dan bukan nasihat keuangan.">No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice.</div></div>
+      <div class="faq-item reveal"><button type="button" class="faq-question" aria-expanded="false"><span data-en="What is Animal Meme?" data-id="Apa itu Animal Meme?">What is Animal Meme?</span><span>+</span></button><div class="faq-answer" data-en="Animal Meme is a community-driven animal meme project. This website shares project information and official updates." data-id="Animal Meme adalah proyek meme hewan berbasis komunitas. Website ini membagikan informasi proyek dan pembaruan resmi.">Animal Meme is a community-driven animal meme project. This website shares project information and official updates.</div></div>
+      <div class="faq-item reveal"><button type="button" class="faq-question" aria-expanded="false"><span data-en="What is the ticker and network?" data-id="Apa ticker dan jaringannya?">What is the ticker and network?</span><span>+</span></button><div class="faq-answer" data-en="The project's ticker is $ANIM and the intended network is Solana." data-id="Ticker proyek ini adalah $ANIM dan jaringan yang direncanakan adalah Solana.">The project's ticker is $ANIM and the intended network is Solana.</div></div>
+      <div class="faq-item reveal"><button type="button" class="faq-question" aria-expanded="false"><span data-en="Has the token launched?" data-id="Apakah token sudah diluncurkan?">Has the token launched?</span><span>+</span></button><div class="faq-answer" data-en="The contract address and trading links are not published on this website yet. Check official channels for verified launch information." data-id="Alamat kontrak dan tautan perdagangan belum dipublikasikan di website ini. Periksa kanal resmi untuk informasi peluncuran yang terverifikasi.">The contract address and trading links are not published on this website yet. Check official channels for verified launch information.</div></div>
+<div class="faq-item reveal">
+  <button type="button" class="faq-question" aria-expanded="false">
+    <span data-en="Where can I find official links?"
+          data-id="Di mana menemukan tautan resmi?">
+      Where can I find official links?
+    </span>
+    <span>+</span>
+  </button>
+
+  <div class="faq-answer"
+       data-en="Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts."
+       data-id="Tautan resmi X, Channel Telegram, dan Grup Telegram tersedia di bagian Komunitas. Waspadai akun yang menyamar.">
+    Official X, Telegram Channel, and Telegram Group links are available in the Community section. Be careful with impersonator accounts.
+  </div>
+</div>
+      <div class="faq-item reveal"><button type="button" class="faq-question" aria-expanded="false"><span data-en="Is ANIM an investment or profit guarantee?" data-id="Apakah ANIM menjamin keuntungan?">Is ANIM an investment or profit guarantee?</span><span>+</span></button><div class="faq-answer" data-en="No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice." data-id="Tidak. Token meme sangat fluktuatif dan dapat kehilangan seluruh nilainya. Website ini tidak menjanjikan keuntungan dan bukan nasihat keuangan.">No. Meme tokens are highly volatile and can lose all of their value. Nothing on this website promises returns or is financial advice.</div></div>
     </div>
   </section>
 </main>
